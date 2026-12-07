@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: smartbuy
+      POSTGRES_PASSWORD: smartbuy_dev_password
+      POSTGRES_DB: smartbuy
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://smartbuy:smartbuy_dev_password@postgres:5432/smartbuy
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: change-me-in-production-secret
+      DATA_MODE: demo
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

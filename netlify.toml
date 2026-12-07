@@ -1,0 +1,14 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "frontend/dist"
+  command = "cd frontend && npm install --no-audit --no-fund && npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA client-side routing fallback for React Router
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

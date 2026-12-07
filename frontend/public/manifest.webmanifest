@@ -1,0 +1,11 @@
+{
+  "name": "SmartBuy AI — Shopping Intelligence India",
+  "short_name": "SmartBuy AI",
+  "description": "Right Product. Right Platform. Right Time. Multilingual, camera- and voice-enabled AI shopping intelligence for India (INR).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "categories": ["shopping", "finance", "utilities"]
+}
